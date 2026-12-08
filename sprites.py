@@ -92,6 +92,7 @@ class Player(Sprite):
         self.flip_par = FLIPS_PER_LEVEL.get(self.game.next_level, DEFAULT_FLIPS)
         self.flips_left = self.flip_par
         self.flip_was_down = False
+        self.level_time = Timer()
 
 
     def get_keys(self):
@@ -120,6 +121,10 @@ class Player(Sprite):
         if flip_down and not self.flip_was_down:
             self.grav_flip()
         self.flip_was_down = flip_down
+        if keys[pg.K_r]:
+            self.game.level_deaths += 1
+            self.game.playing = False
+            return
 
 
     def jump(self):
@@ -141,7 +146,7 @@ class Player(Sprite):
     def double_jump(self):
         self.game.jump_snd.play()
         # if gravity is flipped, still jumps away from the "ground"
-        self.vel.y = -PLAYER_JUMP * 1.3 * self.grav_dir
+        self.vel.y = -PLAYER_JUMP * 1.2 * self.grav_dir
         self.has_jump = False
     
 
@@ -297,7 +302,7 @@ class Wall(Sprite):
         self.groups = game.all_sprites, game.all_walls
         Sprite.__init__(self, self.groups)
         self.game = game
-        self.spritesheet = Spritesheet(path.join(self.game.img_dir, "sprite_sheet.png"))
+        self.spritesheet = Spritesheet(path.join(self.game.img_dir, "sprite_sheet_2.png"))
         self.load_images()
         # self.image = pg.Surface((TILESIZE, TILESIZE))
         self.image = self.spritesheet.get_image(0, TILESIZE*2, TILESIZE, TILESIZE)

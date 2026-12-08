@@ -33,11 +33,11 @@ limited number of gravity flips
 FEEDBACK: Coins/powerups make sounds when picked up,
 powerups also make sounds when used
 
-FREEDOM: Can move around the level, able to jump
+FREEDOM: Can move around the level, able to jump, can restart the level
 
 MECHANICS: Player can move left, right, and jump
 can use powerups picked up throughout the level,
-can use the gravity flips provided
+can use the gravity flips provided, can restart the level
 
 
 '''
@@ -116,6 +116,8 @@ class Game:
         self.snd_dir = path.join(self.game_dir, "audio")
         self.pickup_snd = pg.mixer.Sound(path.join(self.snd_dir, "coin02.wav"))
         self.jump_snd = pg.mixer.Sound(path.join(self.snd_dir, "jump1.mp3"))
+        # cs50ai showed me this method within pg.mixer.sound
+        self.jump_snd.set_volume(PLAYER_JUMP_VOLUME)
         # self.dash_snd = pg.mixer.Sound(path.join(self.snd_dir, ""))
         self.map = Map(path.join(self.game_dir, map))
 
@@ -227,13 +229,15 @@ class Game:
     def draw(self):
         # order matters: the first things are on the bottom because they are drawn "first"
         # the last lines are on top
-        self.screen.fill(TAN)
+        self.screen.fill(BLUE)
 
         if self.next_level == "level_select.txt":
             # draws the pointer to start when on level_select
             self.draw_text("Start", 24, WHITE, 625, HEIGHT/2 - 60)
             self.draw_text("|", 18, WHITE, 625, HEIGHT/2 - 34)
             self.draw_text("\/", 18, WHITE, 625, HEIGHT/2 - 20)
+            self.draw_text("Keep in mind you can press r to restart the level,", 20, WHITE, WIDTH/2, HEIGHT/4)
+            self.draw_text("however it counts as a death.", 20, WHITE, WIDTH/2, HEIGHT/4 + 20)
 
             self.all_sprites.draw(self.screen)
             pg.display.flip()
@@ -261,11 +265,11 @@ class Game:
         elif self.next_level == "level1.txt":
             self.draw_text("Try pressing jump in the air", 18, WHITE, WIDTH/4, HEIGHT/3)
             self.draw_text(" after collecting that red thing...", 18, WHITE, WIDTH/4, HEIGHT/3 + 20)
-            self.draw_text("Hmm I wonder what c does...", 18, WHITE, WIDTH * (3/4), HEIGHT/3)
         
         elif self.next_level == "level2.txt":
-            self.draw_text("Try pressing x", 18, WHITE, WIDTH/4, HEIGHT/3)
-            self.draw_text(" after collecting that blue thing...", 18, WHITE, WIDTH/4, HEIGHT/3 + 20)
+            self.draw_text("Try pressing x when you jump across", 18, WHITE, WIDTH/4, HEIGHT/3)
+            self.draw_text(" the spikes after collecting that blue thing...", 18, WHITE, WIDTH/4, HEIGHT/3 + 20)
+            self.draw_text("Hmm I wonder what c does...", 18, WHITE, WIDTH * (3/4), HEIGHT/3)
 
 
         self.all_sprites.draw(self.screen)
@@ -278,8 +282,14 @@ class Game:
         right = WIDTH - 140
 
         # left of screen - powerups and FPS
-        self.draw_text("Have Dash: " + str(p.has_dash), 24, WHITE, left, row[0])
-        self.draw_text("Have double jump: " + str(p.has_jump), 24, WHITE, left, row[1])
+        can_dash = "No"
+        if p.has_dash == True:
+            can_dash = "Yes"
+        self.draw_text("Can dash: " + can_dash, 24, WHITE, left, row[0])
+        can_jump = "No"
+        if p.has_jump == True:
+            can_jump = "Yes"
+        self.draw_text("Can double jump: " + can_jump, 24, WHITE, left, row[1])
         self.draw_text("Flips left: " + str(p.flips_left), 24, WHITE, left, row[2])
         self.draw_text("FPS: " + str(floor(1/self.dt)), 24, WHITE, left, row[3])
 

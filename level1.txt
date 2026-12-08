@@ -1,6 +1,6 @@
 WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 WW............WWWW............WW
-W.............WWWW.............2
+W.............WWWW.............W
 W.............WWWW.............W
 W.............WWWW.............W
 W.............WWWW.............W
@@ -18,7 +18,7 @@ W.............WWWW.............W
 W.............WWWW.............W
 W.............WWWW.............W
 W.............WWWW.............W
-W..P....J..C..WWWW...C.C.C.....W
+W..P....J..C..WWWW...C.C.C....2W
 WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW

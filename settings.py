@@ -11,6 +11,8 @@ LEVELS = {"1": "level1.txt", "2": "level2.txt", "3": "level3.txt", "4": "level4.
  "7": "level7.txt", "8": "level8.txt", "9": END_LEVEL}
 # same dict structure attributing a number of flips to a level
 FLIPS_PER_LEVEL = {"level1.txt": 1, "level2.txt": 1, "level3.txt": 1}
+LEVEL_TIME_GOAL = {"level1.txt": 15, "level2.txt": 20, "level3.txt": 15}
+DEFAULT_TIME_GOAL = 20
 DEFAULT_FLIPS = 3
 
 # colors
@@ -22,6 +24,8 @@ PURPLE = (82, 14, 125)
 TAN = (210, 180, 140)
 BLACK = (0, 0, 0)
 YELLOW = (255, 255, 0)
+BLUE = (66, 173, 245)
+TEAL = (66, 245, 236)
 
 
 # player settings
@@ -31,6 +35,7 @@ PLAYER_TERMINAL_VEL_Y = PLAYER_TERMINAL_VEL_X + 5
 PLAYER_DASH_TERMINAL_VEL = PLAYER_TERMINAL_VEL_X * 3
 PLAYER_HIT_RECT = pg.Rect(0,0, TILESIZE - 5, TILESIZE - 5)
 PLAYER_JUMP = 50
+PLAYER_JUMP_VOLUME = 0.4
 PLAYER_GRAVITY = 5
 PLAYER_AIR_FRIC = -0.12
 PLAYER_FRIC = PLAYER_AIR_FRIC * 2
