@@ -62,6 +62,7 @@ class Game:
         self.total_high = 0
         self.scores_file = path.join(path.dirname(__file__), "high_scores.json")
         self.load_scores()
+        self.best_times = {}
     
 
     def load_scores(self):
@@ -73,13 +74,22 @@ class Game:
                 data = json.load(f)
             self.high_scores = data.get("levels", {})
             self.total_high = data.get("total", 0)
+            self.best_times = data.get("times", {})
         except (FileNotFoundError, json.JSONDecodeError):
             pass
     
     def save_scores(self):
         # saves the bests to the json file
         with open(self.scores_file, "w") as f:
-            json.dump({"levels": self.high_scores, "total": self.total_high}, f)
+            json.dump({"levels": self.high_scores, "total": self.total_high,
+                        "times": self.best_times}, f)
+    
+    def time_bonus(self):
+        goal = LEVEL_TIME_GOAL.get(self.next_level)
+        if not goal:
+            return DEFAULT_TIME_GOAL
+        time_elapsed = self.player.level_time.get_delta()
+        return max(0, int((goal - time_elapsed) * TIME_BONUS_PER_SEC))
 
     def level_score(self, with_bonus = False):
         # cs50.ai helped me with the parameter with_bonus = False
@@ -93,6 +103,7 @@ class Game:
         if with_bonus:
             # bonus 50 per flip not used
             s += self.player.flips_left * 50
+            s += self.time_bonus()
         # doesn't go negative
         return max(0, s)
     
@@ -106,6 +117,8 @@ class Game:
         self.total_deaths += self.level_deaths
         self.high_scores[level] = max(self.high_scores.get(level, 0), final)
         self.total_high = max(self.total_high, self.total_score)
+        time_elapsed = self.player.level_time.get_delta()
+        self.best_times[level] = min(self.best_times.get(level, time_elapsed), time_elapsed)
         self.level_deaths = 0
         self.save_scores()
 
@@ -229,7 +242,8 @@ class Game:
     def draw(self):
         # order matters: the first things are on the bottom because they are drawn "first"
         # the last lines are on top
-        self.screen.fill(BLUE)
+        self.screen.fill(SKY_BLUE)
+        self.all_sprites.draw(self.screen)
 
         if self.next_level == "level_select.txt":
             # draws the pointer to start when on level_select
@@ -239,7 +253,6 @@ class Game:
             self.draw_text("Keep in mind you can press r to restart the level,", 20, WHITE, WIDTH/2, HEIGHT/4)
             self.draw_text("however it counts as a death.", 20, WHITE, WIDTH/2, HEIGHT/4 + 20)
 
-            self.all_sprites.draw(self.screen)
             pg.display.flip()
             # skips the rest of draw()
             return
@@ -257,7 +270,6 @@ class Game:
             self.draw_text("Coins: " + str(self.total_coins), 24, WHITE, mid, row[4])
             self.draw_text("FPS: " + str(floor(1/self.dt)), 24, WHITE, mid, row[5])
 
-            self.all_sprites.draw(self.screen)
             pg.display.flip()
             # skips the rest of draw()
             return
@@ -272,7 +284,6 @@ class Game:
             self.draw_text("Hmm I wonder what c does...", 18, WHITE, WIDTH * (3/4), HEIGHT/3)
 
 
-        self.all_sprites.draw(self.screen)
 
         # normal level HUD
         p = self.player

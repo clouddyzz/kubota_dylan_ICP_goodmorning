@@ -13,10 +13,12 @@ LEVELS = {"1": "level1.txt", "2": "level2.txt", "3": "level3.txt", "4": "level4.
 FLIPS_PER_LEVEL = {"level1.txt": 1, "level2.txt": 1, "level3.txt": 1}
 LEVEL_TIME_GOAL = {"level1.txt": 15, "level2.txt": 20, "level3.txt": 15}
 DEFAULT_TIME_GOAL = 20
+TIME_BONUS_PER_SEC = 10
 DEFAULT_FLIPS = 3
 
 # colors
 WHITE = (255, 255, 255)
+LIGHT_GREY = (218, 218, 224)
 GREEN = (144, 238, 144)
 DARK_GREEN = (46, 96, 33)
 RED = (255, 0, 0)
@@ -24,7 +26,8 @@ PURPLE = (82, 14, 125)
 TAN = (210, 180, 140)
 BLACK = (0, 0, 0)
 YELLOW = (255, 255, 0)
-BLUE = (66, 173, 245)
+DARK_BLUE = (20, 38, 179)
+SKY_BLUE = (66, 173, 245)
 TEAL = (66, 245, 236)
 
 
