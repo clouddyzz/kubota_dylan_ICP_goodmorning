@@ -61,8 +61,11 @@ class Game:
         self.high_scores = {}
         self.total_high = 0
         self.scores_file = path.join(path.dirname(__file__), "high_scores.json")
-        self.load_scores()
         self.best_times = {}
+        self.level_time = Timer()
+        self.timer_level = 0
+        self.load_scores()
+
     
 
     def load_scores(self):
@@ -88,7 +91,7 @@ class Game:
         goal = LEVEL_TIME_GOAL.get(self.next_level)
         if not goal:
             return DEFAULT_TIME_GOAL
-        time_elapsed = self.player.level_time.get_delta()
+        time_elapsed = self.level_time.get_delta()
         return max(0, int((goal - time_elapsed) * TIME_BONUS_PER_SEC))
 
     def level_score(self, with_bonus = False):
@@ -111,16 +114,18 @@ class Game:
         # what happens when the player exits a level through a portal
         # adds stats to the totals/saves new bests
         # adds bonus alongside the level score already
+        time_elapsed = self.level_time.get_delta()
+        self.best_times[level] = min(self.best_times.get(level, time_elapsed), time_elapsed)
         final = self.level_score(with_bonus = True)
         self.total_score += final
         self.total_coins += self.player.coins
         self.total_deaths += self.level_deaths
         self.high_scores[level] = max(self.high_scores.get(level, 0), final)
         self.total_high = max(self.total_high, self.total_score)
-        time_elapsed = self.player.level_time.get_delta()
-        self.best_times[level] = min(self.best_times.get(level, time_elapsed), time_elapsed)
+
         self.level_deaths = 0
         self.save_scores()
+
 
     # load data from  text files, images, audio, etc.
     def load_data(self, map):
@@ -139,6 +144,9 @@ class Game:
     def new(self):
         # loads the next level that is set by the player touching/entering a portal
         self.load_data(self.next_level)
+        if self.next_level != self.timer_level:
+            self.level_time = Timer()
+            self.timer_level = self.next_level
         self.all_sprites = pg.sprite.Group()
         self.all_walls = pg.sprite.Group()
         self.all_mobs = pg.sprite.Group()
@@ -287,7 +295,7 @@ class Game:
 
         # normal level HUD
         p = self.player
-        row = [40, 70, 100, 130, 160]
+        row = [40, 70, 100, 130, 160, 190, 220]
         left = 170
         mid = WIDTH/2
         right = WIDTH - 140
@@ -310,6 +318,9 @@ class Game:
         self.draw_text("Best: " + str(self.high_scores.get(self.next_level, 0)), 24, WHITE, mid, row[2])
         self.draw_text("Deaths: " + str(self.level_deaths), 24, WHITE, mid, row[3])
         self.draw_text("Coins: " + str(p.coins), 24, WHITE, mid, row[4])
+        goal = LEVEL_TIME_GOAL.get(self.next_level, 0)
+        self.draw_text("Run time: " + str(round(self.level_time.get_delta(), 2)) + "/" + str(goal), 24, WHITE, mid, row[5])
+        self.draw_text("Best time: " + str(round(self.best_times.get(self.next_level, 0), 2)), 24, WHITE, mid, row[6])
 
         # right side of screen - total stats
         live_total = self.total_score + self.level_score()

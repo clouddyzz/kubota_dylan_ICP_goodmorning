@@ -92,7 +92,6 @@ class Player(Sprite):
         self.flip_par = FLIPS_PER_LEVEL.get(self.game.next_level, DEFAULT_FLIPS)
         self.flips_left = self.flip_par
         self.flip_was_down = False
-        self.level_time = Timer()
 
 
     def get_keys(self):
