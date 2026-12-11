@@ -25,15 +25,16 @@ Output: graphics - things are drawn, sound - , etc.
 First game idea: Trials - puzzle/platformer game with separate txt files for levels with different
 objects as powerups to use strategically to reach the exit
 
-GOALS: Reach the level exit
+GOALS: Reach the level exit, get a fast time, get a high score
 
 RULES: Powerups are single-use, can't leave boundaries of the level,
-limited number of gravity flips
+limited number of gravity flips, spikes kill you
 
 FEEDBACK: Coins/powerups make sounds when picked up,
-powerups also make sounds when used
+powerups also make sounds when used, HUD on each level and totals at the end
 
-FREEDOM: Can move around the level, able to jump, can restart the level
+FREEDOM: Can move around the level, able to jump, can restart the level,
+can use flips whenever
 
 MECHANICS: Player can move left, right, and jump
 can use powerups picked up throughout the level,
@@ -250,7 +251,7 @@ class Game:
     def draw(self):
         # order matters: the first things are on the bottom because they are drawn "first"
         # the last lines are on top
-        self.screen.fill(SKY_BLUE)
+        self.screen.fill(BLACK)
         self.all_sprites.draw(self.screen)
 
         if self.next_level == "level_select.txt":
@@ -273,7 +274,7 @@ class Game:
 
             self.draw_text("Your totals:", 36, WHITE, mid, row[0])
             self.draw_text("Score: " + str(self.total_score), 24, WHITE, mid, row[1])
-            self.draw_text("Best total score: " + str(self.total_high), 24, WHITE, mid, row[2])
+            self.draw_text("Best: " + str(self.total_high), 24, WHITE, mid, row[2])
             self.draw_text("Deaths: " + str(self.total_deaths), 24, WHITE, mid, row[3])
             self.draw_text("Coins: " + str(self.total_coins), 24, WHITE, mid, row[4])
             self.draw_text("FPS: " + str(floor(1/self.dt)), 24, WHITE, mid, row[5])
@@ -304,12 +305,12 @@ class Game:
         can_dash = "No"
         if p.has_dash == True:
             can_dash = "Yes"
-        self.draw_text("Can dash: " + can_dash, 24, WHITE, left, row[0])
+        self.draw_text("Can dash: " + can_dash, 24, P_BLUE, left, row[0])
         can_jump = "No"
         if p.has_jump == True:
             can_jump = "Yes"
-        self.draw_text("Can double jump: " + can_jump, 24, WHITE, left, row[1])
-        self.draw_text("Flips left: " + str(p.flips_left), 24, WHITE, left, row[2])
+        self.draw_text("Can double jump: " + can_jump, 24, P_RED, left, row[1])
+        self.draw_text("Flips left: " + str(p.flips_left), 24, P_GREEN, left, row[2])
         self.draw_text("FPS: " + str(floor(1/self.dt)), 24, WHITE, left, row[3])
 
         # middle of screen - level specific stats
