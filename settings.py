@@ -11,7 +11,7 @@ LEVELS = {"1": "level1.txt", "2": "level2.txt", "3": "level3.txt", "4": "level4.
  "7": "level7.txt", "8": "level8.txt", "9": END_LEVEL}
 # same dict structure attributing a number of flips to a level
 FLIPS_PER_LEVEL = {"level1.txt": 1, "level2.txt": 1, "level3.txt": 1, "level4.txt": 1, "level5.txt": 1}
-LEVEL_TIME_GOAL = {"level1.txt": 5, "level2.txt": 5, "level3.txt": 5, "level4.txt": 10, "level5.txt": 10}
+LEVEL_TIME_GOAL = {"level1.txt": 5, "level2.txt": 5, "level3.txt": 5, "level4.txt": 7, "level5.txt": 13}
 DEFAULT_TIME_GOAL = 5
 TIME_BONUS_PER_SEC = 10
 DEFAULT_FLIPS = 3

@@ -255,12 +255,18 @@ class Game:
         self.all_sprites.draw(self.screen)
 
         if self.next_level == "level_select.txt":
+            row = [HEIGHT/7, HEIGHT/7 + 20, HEIGHT/7 + 40, HEIGHT/7 + 60, HEIGHT/7 + 80, HEIGHT/7 + 100, HEIGHT/7 + 120]
             # draws the pointer to start when on level_select
             self.draw_text("Start", 24, WHITE, 625, HEIGHT/2 - 60)
             self.draw_text("|", 18, WHITE, 625, HEIGHT/2 - 34)
             self.draw_text("\/", 18, WHITE, 625, HEIGHT/2 - 20)
-            self.draw_text("Keep in mind you can press r to restart the level,", 20, WHITE, WIDTH/2, HEIGHT/4)
-            self.draw_text("however it counts as a death.", 20, WHITE, WIDTH/2, HEIGHT/4 + 20)
+            self.draw_text("Keep in mind you can press r to restart the level,", 20, WHITE, WIDTH/2, row[0])
+            self.draw_text("however it counts as a death.", 20, WHITE, WIDTH/2, row[1])
+            self.draw_text("Use arrow keys to move.", 20, WHITE, WIDTH/2, row[2])
+            self.draw_text("The levels will become progressively more difficult puzzles,", 20, WHITE, WIDTH/2, row[3])
+            self.draw_text("so pay attention to what you need to do to win,", 20, WHITE, WIDTH/2, row[4])
+            self.draw_text("but keep in mind you have a time goal to beat (middle column).", 20, WHITE, WIDTH/2, row[5])
+            self.draw_text("PAY ATTENTION TO YOUR HUD!!!", 20, WHITE, WIDTH/2, row[6])
 
             pg.display.flip()
             # skips the rest of draw()
