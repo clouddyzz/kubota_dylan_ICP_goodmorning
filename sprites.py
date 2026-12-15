@@ -145,7 +145,7 @@ class Player(Sprite):
     def double_jump(self):
         self.game.jump_snd.play()
         # if gravity is flipped, still jumps away from the "ground"
-        self.vel.y = -PLAYER_JUMP * 1.2 * self.grav_dir
+        self.vel.y = -PLAYER_JUMP * self.grav_dir * 1.2
         self.has_jump = False
     
 
