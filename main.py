@@ -276,14 +276,15 @@ class Game:
             # draws the totals when on END_LEVEL
             mid = WIDTH/2
             v_mid = HEIGHT/2
-            row = [v_mid - 160, v_mid - 90, v_mid - 40, v_mid + 10, v_mid + 60, v_mid + 110]
+            row = [v_mid - 240, v_mid - 160, v_mid - 90, v_mid - 40, v_mid + 10, v_mid + 60, v_mid + 110]
 
-            self.draw_text("Your totals:", 36, WHITE, mid, row[0])
-            self.draw_text("Score: " + str(self.total_score), 24, WHITE, mid, row[1])
-            self.draw_text("Best: " + str(self.total_high), 24, WHITE, mid, row[2])
-            self.draw_text("Deaths: " + str(self.total_deaths), 24, WHITE, mid, row[3])
-            self.draw_text("Coins: " + str(self.total_coins), 24, WHITE, mid, row[4])
-            self.draw_text("FPS: " + str(floor(1/self.dt)), 24, WHITE, mid, row[5])
+            self.draw_text("Thank you for playing Trials!", 36, GREEN, mid, row[0])
+            self.draw_text("Your totals:", 36, WHITE, mid, row[1])
+            self.draw_text("Score: " + str(self.total_score), 24, WHITE, mid, row[2])
+            self.draw_text("Best: " + str(self.total_high), 24, WHITE, mid, row[3])
+            self.draw_text("Deaths: " + str(self.total_deaths), 24, WHITE, mid, row[4])
+            self.draw_text("Coins: " + str(self.total_coins), 24, WHITE, mid, row[5])
+            self.draw_text("FPS: " + str(floor(1/self.dt)), 24, WHITE, mid, row[6])
 
             pg.display.flip()
             # skips the rest of draw()
