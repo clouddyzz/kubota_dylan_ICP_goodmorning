@@ -92,6 +92,8 @@ class Player(Sprite):
         self.flip_par = FLIPS_PER_LEVEL.get(self.game.next_level, DEFAULT_FLIPS)
         self.flips_left = self.flip_par
         self.flip_was_down = False
+        self.dead = False
+        self.death_timer = 0
 
 
     def get_keys(self):
@@ -121,8 +123,7 @@ class Player(Sprite):
             self.grav_flip()
         self.flip_was_down = flip_down
         if keys[pg.K_r]:
-            self.game.level_deaths += 1
-            self.game.playing = False
+            self.die()
             return
 
 
@@ -178,6 +179,17 @@ class Player(Sprite):
             self.grav_dir *= -1
             self.vel.y = 0
             self.jumping = True
+    
+    def die(self):
+        # only counts as one death even if called many times
+        if self.dead:
+            return
+        self.dead = True
+        self.death_timer = Timer()
+        self.game.level_deaths += 1
+        # makes player invisible instead of frozen
+        self.image = pg.Surface((TILESIZE, TILESIZE))
+        self.image.set_colorkey(BLACK)
 
     def animate(self):
         now = pg.time.get_ticks()
@@ -203,8 +215,14 @@ class Player(Sprite):
 
     def update(self):
         # updates everything, letting you move
-        # as well as show animations
-        # updates score
+        # as well as show animations and update score
+        if self.dead:
+        # runs before everything so you can't do anything if dead
+        # because of return
+            if self.death_timer.get_delta() >= RESPAWN_DELAY:
+                # waits for the stopwatch to get to a certain value to then restart the level
+                self.game.playing = False
+            return
         self.animate()
         # changes movement when gravity is flipped
         if self.dashing:
@@ -266,8 +284,7 @@ class Player(Sprite):
         hits_spike = pg.sprite.spritecollide(self, self.game.all_spikes, False)
         # when the player touches a spike, it goes back to the spawn point
         if hits_spike:
-            self.game.level_deaths += 1
-            self.game.playing = False
+            self.die()
             # skips the rest of update() since the level needs to be reset
             return
         hits_feather = pg.sprite.spritecollide(self, self.game.all_feathers, True)
